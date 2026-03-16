@@ -13,12 +13,22 @@
     "lint-prettier": "prettier --check .",
     "lint-depcheck": "depcheck .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css,html}": [
+      "prettier --write"
+    ]
   },
   "devDependencies": {
+    "@typescript-eslint/parser": "^8.57.0",
     "depcheck": "^1.4.7",
     "eslint": "^9.39.4",
-    "eslint-config-react-app": "^7.0.1",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
     "prettier": "^3.8.1",
